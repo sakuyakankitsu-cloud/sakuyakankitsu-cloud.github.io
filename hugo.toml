@@ -1,9 +1,9 @@
-baseURL = 'http://example.org/'
+baseURL = 'https://sakuyakankitsu-cloud.github.io/'
 languageCode = 'zh-cn'
 title = '黛安的档案库'
 theme = "vintage-web-hugo-theme"
 
 [params]
-  show_browser_chrome = true
+  show_browser_chrome = false
   show_status_bar = true
   show_retro_elements = true
