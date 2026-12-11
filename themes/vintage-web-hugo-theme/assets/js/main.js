@@ -85,7 +85,7 @@ function toggleWindowMaximize(window) {
 }
 
 function showCloseDialog(window) {
-    const confirmed = confirm('Close this window?\n\nThis is just for show - the window will reappear when you refresh the page! 😉');
+    const confirmed = confirm('要关掉这个窗口吗？\n\n纯属装饰，刷新页面它就会回来 😉');
     if (confirmed) {
         window.style.animation = 'fadeOut 0.3s ease-out';
         setTimeout(() => {
@@ -98,14 +98,14 @@ function showCloseDialog(window) {
 function initRetroEffects() {
     // Random retro messages
     const retroMessages = [
-        "Loading... Please wait...",
-        "System is Y2K compliant!",
-        "Best viewed in 1024x768",
-        "Optimized for Internet Explorer 6.0",
-        "This site uses cutting-edge JavaScript!",
-        "Now with 256 colors!",
-        "Geocities approved!",
-        "Web 1.0 Forever!"
+        "加载中……请稍候……",
+        "系统已通过千年虫兼容检测",
+        "最佳分辨率 1024x768",
+        "已为 IE 6.0 优化",
+        "本站用上了尖端 JavaScript 技术！",
+        "现已支持 256 色！",
+        "Geocities 认证通过！",
+        "Web 1.0 万岁！"
     ];
     
     // Add random message to status bar if it exists
@@ -179,7 +179,7 @@ function initKonamiCode() {
 }
 
 function activateRetroMode() {
-    alert('🎉 RETRO MODE ACTIVATED! 🎉\n\nCursor trail enabled!\nExtra retro effects unlocked!');
+    alert('🎉 复古模式已启动！🎉\n\n鼠标拖尾已开启！\n额外复古特效已解锁！');
     localStorage.setItem('retroCursor', 'true');
     document.body.style.background = 'linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff00ff)';
     document.body.style.backgroundSize = '400% 400%';
@@ -230,7 +230,7 @@ function initKeyboardNavigation() {
         // F11 for fullscreen (show message)
         if (e.key === 'F11') {
             e.preventDefault();
-            alert('F11 detected! If this were a real 90s browser, you\'d now be in fullscreen mode! 📺');
+            alert('检测到 F11！要是真 90 年代浏览器，你现在已经全屏了！📺');
         }
     });
 }
@@ -298,7 +298,7 @@ function initCodeCopy() {
         
         // Add copy button
         const copyButton = document.createElement('button');
-        copyButton.textContent = '📋 Copy';
+        copyButton.textContent = '📋 复制';
         copyButton.className = 'btn';
         copyButton.style.position = 'absolute';
         copyButton.style.top = '4px';
@@ -311,9 +311,9 @@ function initCodeCopy() {
         
         copyButton.addEventListener('click', function() {
             navigator.clipboard.writeText(codeBlock.textContent).then(() => {
-                copyButton.textContent = '✅ Copied!';
+                copyButton.textContent = '✅ 已复制';
                 setTimeout(() => {
-                    copyButton.textContent = '📋 Copy';
+                    copyButton.textContent = '📋 复制';
                 }, 2000);
             }).catch(() => {
                 // Fallback for older browsers
@@ -324,9 +324,9 @@ function initCodeCopy() {
                 document.execCommand('copy');
                 document.body.removeChild(textArea);
                 
-                copyButton.textContent = '✅ Copied!';
+                copyButton.textContent = '✅ 已复制';
                 setTimeout(() => {
-                    copyButton.textContent = '📋 Copy';
+                    copyButton.textContent = '📋 复制';
                 }, 2000);
             });
         });

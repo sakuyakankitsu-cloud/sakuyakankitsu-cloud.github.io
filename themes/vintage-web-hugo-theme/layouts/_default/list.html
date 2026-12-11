@@ -5,11 +5,11 @@
             {{ if .IsHome }}
                 {{ .Site.Title }}
             {{ else if eq .Kind "taxonomy" }}
-                {{ .Title }} ({{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }})
+                {{ .Title }}（共 {{ len .Pages }} 篇）
             {{ else if eq .Kind "term" }}
-                {{ .Title }}: {{ .Data.Term }} ({{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }})
+                {{ .Title }}：{{ .Data.Term }}（共 {{ len .Pages }} 篇）
             {{ else }}
-                {{ .Title }} ({{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }})
+                {{ .Title }}（共 {{ len .Pages }} 篇）
             {{ end }}
         </span>
         <div class="window-controls" aria-hidden="true">
@@ -37,11 +37,11 @@
         <div class="term-info" style="background: var(--bg-secondary); border: 1px inset var(--border-dark); padding: 8px; margin-bottom: 12px;">
             <div style="font-weight: bold; margin-bottom: 4px;">
                 {{ if eq .Data.Plural "categories" }}📂{{ else if eq .Data.Plural "tags" }}🏷️{{ else if eq .Data.Plural "series" }}📚{{ else }}📋{{ end }}
-                {{ .Data.Singular | title }}: {{ .Data.Term }}
+                {{ if eq .Data.Plural "categories" }}分类{{ else if eq .Data.Plural "tags" }}标签{{ else if eq .Data.Plural "series" }}系列{{ else }}条目{{ end }}：{{ .Data.Term }}
             </div>
             <div style="font-size: 10px;">
-                Showing {{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }} 
-                {{ if eq .Data.Plural "categories" }}in this category{{ else if eq .Data.Plural "tags" }}with this tag{{ else if eq .Data.Plural "series" }}in this series{{ else }}{{ end }}
+                共 {{ len .Pages }} 篇文章 
+                {{ if eq .Data.Plural "categories" }}（属于本分类）{{ else if eq .Data.Plural "tags" }}（带此标签）{{ else if eq .Data.Plural "series" }}（属于本系列）{{ else }}{{ end }}
             </div>
         </div>
         {{ end }}
@@ -49,10 +49,10 @@
         <!-- Archive View Toggle -->
         {{ if .Pages }}
         <div class="view-options" style="margin-bottom: 12px; padding: 4px; background: var(--button-face); border: 1px outset var(--button-face);">
-            <span style="font-size: 10px; margin-right: 8px;">📋 View:</span>
-            <button class="btn" onclick="toggleView('list')" id="listBtn" style="font-size: 9px; margin-right: 2px;">List</button>
-            <button class="btn" onclick="toggleView('grid')" id="gridBtn" style="font-size: 9px; margin-right: 2px;">Grid</button>
-            <button class="btn" onclick="toggleView('archive')" id="archiveBtn" style="font-size: 9px;">Archive</button>
+            <span style="font-size: 10px; margin-right: 8px;">📋 视图：</span>
+            <button class="btn" onclick="toggleView('list')" id="listBtn" style="font-size: 9px; margin-right: 2px;">列表</button>
+            <button class="btn" onclick="toggleView('grid')" id="gridBtn" style="font-size: 9px; margin-right: 2px;">网格</button>
+            <button class="btn" onclick="toggleView('archive')" id="archiveBtn" style="font-size: 9px;">归档</button>
         </div>
         {{ end }}
         
@@ -73,7 +73,7 @@
                     </div>
                     
                     <div class="post-list-meta">
-                        <span class="post-meta-item">📅 {{ .Date.Format "Jan 2, 2006" }}</span>
+                        <span class="post-meta-item">📅 {{ .Date.Format "2006年1月2日" }}</span>
                         
                         {{ with .Params.author }}
                         <span class="post-meta-item">👤 {{ . }}</span>
@@ -85,8 +85,8 @@
                         </span>
                         {{ end }}
                         
-                        <span class="post-meta-item">📖 {{ .ReadingTime }} min read</span>
-                        <span class="post-meta-item">📊 {{ .WordCount }} words</span>
+                        <span class="post-meta-item">📖 约 {{ .ReadingTime }} 分钟</span>
+                        <span class="post-meta-item">📊 {{ .Content | plainify | replaceRE `\s+` "" | countrunes }} 字</span>
                     </div>
                     
                     {{ with .Summary }}
@@ -110,7 +110,7 @@
             </ul>
             {{ else }}
             <div style="text-align: center; padding: 20px; color: var(--text-secondary);">
-                📭 No posts found in this section.
+                📭 这个栏目还没有文章。
             </div>
             {{ end }}
         </div>
@@ -132,7 +132,7 @@
                     </div>
                     
                     <div class="card-meta" style="font-size: 9px; color: var(--text-secondary); margin-bottom: 4px;">
-                        {{ .Date.Format "Jan 2, 2006" }} • {{ .ReadingTime }} min read
+                        {{ .Date.Format "2006年1月2日" }} • 约 {{ .ReadingTime }} 分钟
                     </div>
                     
                     {{ with .Summary }}
@@ -149,9 +149,9 @@
             {{ if .Pages }}
             {{ range .Pages.GroupByDate "2006" }}
             <div class="archive-year">{{ .Key }}</div>
-            {{ range .Pages.GroupByDate "January" }}
+            {{ range .Pages.GroupByDate "01" }}
             <div class="archive-month">
-                <strong>{{ .Key }}</strong> ({{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }})
+                <strong>{{ .Key }}月</strong>（共 {{ len .Pages }} 篇）
                 <ul style="margin: 4px 0 8px 12px; font-size: 10px;">
                     {{ range .Pages.ByDate.Reverse }}
                     <li style="margin: 1px 0;">
@@ -178,7 +178,7 @@
 {{ if gt .Paginator.TotalPages 1 }}
 <div class="window">
     <div class="window-header">
-        <span class="window-title">📄 Page Navigation</span>
+        <span class="window-title">📄 分页导航</span>
         <div class="window-controls" aria-hidden="true">
             <span class="window-button">_</span>
             <span class="window-button">□</span>
@@ -188,7 +188,7 @@
     <div class="window-content">
         <div class="pagination">
             {{ if .Paginator.HasPrev }}
-            <a href="{{ .Paginator.Prev.URL }}">← Previous</a>
+            <a href="{{ .Paginator.Prev.URL }}">← 上一页</a>
             {{ end }}
             
             {{ range .Paginator.Pagers }}
@@ -200,13 +200,13 @@
             {{ end }}
             
             {{ if .Paginator.HasNext }}
-            <a href="{{ .Paginator.Next.URL }}">Next →</a>
+            <a href="{{ .Paginator.Next.URL }}">下一页 →</a>
             {{ end }}
         </div>
         
         <div style="text-align: center; font-size: 10px; color: var(--text-secondary); margin-top: 8px;">
-            Page {{ .Paginator.PageNumber }} of {{ .Paginator.TotalPages }} 
-            ({{ .Paginator.TotalNumberOfElements }} total {{ if eq .Paginator.TotalNumberOfElements 1 }}post{{ else }}posts{{ end }})
+            第 {{ .Paginator.PageNumber }} / {{ .Paginator.TotalPages }} 页 
+            （共 {{ .Paginator.TotalNumberOfElements }} 篇）
         </div>
     </div>
 </div>
@@ -217,7 +217,7 @@
 {{ if and (eq .Kind "section") (.Site.Taxonomies) }}
 <div class="window">
     <div class="window-header">
-        <span class="window-title">🗂️ Browse by Category</span>
+        <span class="window-title">🗂️ 按分类浏览</span>
         <div class="window-controls" aria-hidden="true">
             <span class="window-button">_</span>
             <span class="window-button">□</span>
@@ -237,7 +237,7 @@
         
         {{ with .Site.Taxonomies.tags }}
         <div style="margin-top: 12px;">
-            <div style="font-weight: bold; margin-bottom: 6px; font-size: 11px;">🏷️ Popular Tags:</div>
+            <div style="font-weight: bold; margin-bottom: 6px; font-size: 11px;">🏷️ 热门标签：</div>
             <div class="tag-cloud">
                 {{ range first 20 (.ByCount) }}
                 <a href="{{ "/tags/" | relLangURL }}{{ .Name | urlize }}">

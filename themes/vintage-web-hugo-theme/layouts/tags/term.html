@@ -1,7 +1,7 @@
 {{ define "main" }}
 <div class="window">
     <div class="window-header">
-        <span class="window-title">🏷️ Tag: {{ .Data.Term | title }}</span>
+        <span class="window-title">🏷️ 标签：{{ .Data.Term | title }}</span>
         <div class="window-controls" aria-hidden="true">
             <span class="window-button">_</span>
             <span class="window-button">□</span>
@@ -11,10 +11,10 @@
     <div class="window-content">
         <div class="tag-info" style="background: var(--bg-secondary); border: 1px inset var(--border-dark); padding: 8px; margin-bottom: 12px;">
             <div style="font-weight: bold; margin-bottom: 4px;">
-                🏷️ Tag: {{ .Data.Term | title }}
+                🏷️ 标签：{{ .Data.Term | title }}
             </div>
             <div style="font-size: 10px;">
-                {{ len .Pages }} {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }} tagged with "{{ .Data.Term }}"
+                带此标签的文章共 {{ len .Pages }} 篇
             </div>
             {{ with .Description }}
             <div style="font-size: 10px; margin-top: 4px; font-style: italic;">{{ . }}</div>
@@ -37,7 +37,7 @@
                 </div>
                 
                 <div class="post-list-meta">
-                    <span class="post-meta-item">📅 {{ .Date.Format "Jan 2, 2006" }}</span>
+                    <span class="post-meta-item">📅 {{ .Date.Format "2006年1月2日" }}</span>
                     {{ with .Params.author }}
                     <span class="post-meta-item">👤 {{ . }}</span>
                     {{ end }}
@@ -46,7 +46,7 @@
                         📂 {{ range $i, $cat := . }}{{ if $i }}, {{ end }}<a href="{{ "/categories/" | relLangURL }}{{ $cat | urlize }}">{{ $cat }}</a>{{ end }}
                     </span>
                     {{ end }}
-                    <span class="post-meta-item">📖 {{ .ReadingTime }} min read</span>
+                    <span class="post-meta-item">📖 约 {{ .ReadingTime }} 分钟</span>
                 </div>
                 
                 {{ with .Summary }}
@@ -70,7 +70,7 @@
         </ul>
         {{ else }}
         <div style="text-align: center; padding: 20px; color: var(--text-secondary);">
-            📭 No posts found with this tag.
+            📭 没有找到带此标签的文章。
         </div>
         {{ end }}
     </div>
@@ -80,7 +80,7 @@
 {{ if .Site.Taxonomies.tags }}
 <div class="window">
     <div class="window-header">
-        <span class="window-title">🏷️ Related Tags</span>
+        <span class="window-title">🏷️ 相关标签</span>
         <div class="window-controls" aria-hidden="true">
             <span class="window-button">_</span>
             <span class="window-button">□</span>

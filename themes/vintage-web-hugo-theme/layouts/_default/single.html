@@ -15,29 +15,29 @@
             {{ if .IsPage }}
             <div class="post-meta">
                 <span class="post-meta-item">
-                    📅 Published: {{ .Date.Format "Monday, January 2, 2006" }}
+                    📅 发布于：{{ .Date.Format "2006年1月2日" }}
                 </span>
                 {{ if ne .Date .Lastmod }}
                 <span class="post-meta-item">
-                    🔄 Updated: {{ .Lastmod.Format "January 2, 2006" }}
+                    🔄 更新于：{{ .Lastmod.Format "2006年1月2日" }}
                 </span>
                 {{ end }}
                 <span class="post-meta-item">
-                    📖 {{ .ReadingTime }} min read
+                    📖 约 {{ .ReadingTime }} 分钟
                 </span>
                 <span class="post-meta-item">
-                    📊 {{ .WordCount }} words
+                    📊 {{ .Content | plainify | replaceRE `\s+` "" | countrunes }} 字
                 </span>
                 
                 {{ with .Params.author }}
                 <span class="post-meta-item">
-                    👤 By {{ . }}
+                    👤 作者：{{ . }}
                 </span>
                 {{ end }}
                 
                 {{ with .Params.categories }}
                 <span class="post-meta-item">
-                    📂 Categories: 
+                    📂 分类：
                     {{ range $i, $cat := . }}
                         {{ if $i }}, {{ end }}
                         <a href="{{ "/categories/" | relLangURL }}{{ $cat | urlize }}">{{ $cat }}</a>
@@ -47,7 +47,7 @@
                 
                 {{ with .Params.tags }}
                 <span class="post-meta-item">
-                    🏷️ Tags: 
+                    🏷️ 标签：
                     {{ range $i, $tag := . }}
                         {{ if $i }}, {{ end }}
                         <a href="{{ "/tags/" | relLangURL }}{{ $tag | urlize }}">{{ $tag }}</a>
@@ -57,7 +57,7 @@
                 
                 {{ with .Params.series }}
                 <span class="post-meta-item">
-                    📚 Part of series: 
+                    📚 所属系列：
                     {{ range $i, $ser := . }}
                         {{ if $i }}, {{ end }}
                         <a href="{{ "/series/" | relLangURL }}{{ $ser | urlize }}">{{ $ser }}</a>
@@ -84,7 +84,7 @@
         {{ if and .Params.toc (.TableOfContents) }}
         <div class="toc" style="background: var(--bg-secondary); border: 1px inset var(--border-dark); padding: 8px; margin: 12px 0;">
             <div style="font-weight: bold; margin-bottom: 6px; border-bottom: 1px solid var(--border-dark); padding-bottom: 2px;">
-                📋 Table of Contents
+                📋 目录
             </div>
             {{ .TableOfContents }}
         </div>
@@ -101,7 +101,7 @@
             <!-- Social Sharing -->
             {{ if .Site.Params.show_sharing }}
             <div class="sharing" style="margin-bottom: 12px;">
-                <div style="font-weight: bold; margin-bottom: 6px;">📤 Share this post:</div>
+                <div style="font-weight: bold; margin-bottom: 6px;">📤 分享这篇文章：</div>
                 <div style="display: flex; gap: 4px; flex-wrap: wrap;">
                     <a href="https://twitter.com/intent/tweet?text={{ .Title }}&url={{ .Permalink }}" 
                        target="_blank" rel="noopener noreferrer" class="btn" style="font-size: 10px;">Twitter</a>
@@ -110,7 +110,7 @@
                     <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ .Permalink }}" 
                        target="_blank" rel="noopener noreferrer" class="btn" style="font-size: 10px;">LinkedIn</a>
                     <a href="mailto:?subject={{ .Title }}&body={{ .Permalink }}" 
-                       class="btn" style="font-size: 10px;">Email</a>
+                       class="btn" style="font-size: 10px;">邮件</a>
                 </div>
             </div>
             {{ end }}
@@ -121,16 +121,16 @@
             {{ $seriesPages := where $.Site.RegularPages ".Params.series" "intersect" . }}
             {{ if gt (len $seriesPages) 1 }}
             <div class="series-nav" style="background: var(--bg-secondary); border: 1px inset var(--border-dark); padding: 8px; margin: 12px 0;">
-                <div style="font-weight: bold; margin-bottom: 6px;">📚 More in "{{ $series }}" series:</div>
+                <div style="font-weight: bold; margin-bottom: 6px;">📚 系列「{{ $series }}」里的其他文章：</div>
                 <ul style="padding-left: 1rem; margin: 0; font-size: 10px;">
                     {{ range $seriesPages.ByDate }}
                     <li style="margin: 2px 0;">
                         {{ if eq .Permalink $.Permalink }}
-                        <strong>{{ .Title }}</strong> (current)
+                        <strong>{{ .Title }}</strong> （当前）
                         {{ else }}
                         <a href="{{ .Permalink }}">{{ .Title }}</a>
                         {{ end }}
-                        <span style="color: var(--text-secondary);"> - {{ .Date.Format "Jan 2" }}</span>
+                        <span style="color: var(--text-secondary);"> - {{ .Date.Format "1月2日" }}</span>
                     </li>
                     {{ end }}
                 </ul>
@@ -142,12 +142,12 @@
             {{ $related := .Site.RegularPages.Related . | first 3 }}
             {{ if $related }}
             <div class="related-posts" style="background: var(--bg-secondary); border: 1px inset var(--border-dark); padding: 8px; margin: 12px 0;">
-                <div style="font-weight: bold; margin-bottom: 6px;">🔗 Related Posts:</div>
+                <div style="font-weight: bold; margin-bottom: 6px;">🔗 相关文章：</div>
                 <ul style="padding-left: 1rem; margin: 0; font-size: 10px;">
                     {{ range $related }}
                     <li style="margin: 2px 0;">
                         <a href="{{ .Permalink }}">{{ .Title }}</a>
-                        <span style="color: var(--text-secondary);"> - {{ .Date.Format "Jan 2" }}</span>
+                        <span style="color: var(--text-secondary);"> - {{ .Date.Format "1月2日" }}</span>
                     </li>
                     {{ end }}
                 </ul>
@@ -159,7 +159,7 @@
             <div class="edit-link" style="font-size: 10px; margin-top: 8px;">
                 {{ with .Site.Params.repo_url }}
                 <a href="{{ . }}/edit/main/content/{{ $.File.Path }}" target="_blank" rel="noopener noreferrer">
-                    ✏️ Edit this page on GitHub
+                    ✏️ 在 GitHub 上编辑此页
                 </a>
                 {{ end }}
             </div>
@@ -173,7 +173,7 @@
     {{ with .PrevInSection }}
     <div class="window">
         <div class="window-header">
-            <span class="window-title">← Previous Post</span>
+            <span class="window-title">← 上一篇</span>
             <div class="window-controls" aria-hidden="true">
                 <span class="window-button">_</span>
                 <span class="window-button">□</span>
@@ -183,7 +183,7 @@
         <div class="window-content">
             <a href="{{ .Permalink }}" style="text-decoration: none; color: inherit;">
                 <div style="font-weight: bold; font-size: 10px; margin-bottom: 2px;">{{ .Title }}</div>
-                <div style="font-size: 9px; color: var(--text-secondary);">{{ .Date.Format "Jan 2, 2006" }}</div>
+                <div style="font-size: 9px; color: var(--text-secondary);">{{ .Date.Format "2006年1月2日" }}</div>
             </a>
         </div>
     </div>
@@ -194,7 +194,7 @@
     {{ with .NextInSection }}
     <div class="window">
         <div class="window-header">
-            <span class="window-title">Next Post →</span>
+            <span class="window-title">下一篇 →</span>
             <div class="window-controls" aria-hidden="true">
                 <span class="window-button">_</span>
                 <span class="window-button">□</span>
@@ -204,7 +204,7 @@
         <div class="window-content">
             <a href="{{ .Permalink }}" style="text-decoration: none; color: inherit;">
                 <div style="font-weight: bold; font-size: 10px; margin-bottom: 2px;">{{ .Title }}</div>
-                <div style="font-size: 9px; color: var(--text-secondary);">{{ .Date.Format "Jan 2, 2006" }}</div>
+                <div style="font-size: 9px; color: var(--text-secondary);">{{ .Date.Format "2006年1月2日" }}</div>
             </a>
         </div>
     </div>
@@ -216,7 +216,7 @@
 <div class="comments">
     <div class="window">
         <div class="window-header">
-            <span class="window-title">💬 Comments</span>
+            <span class="window-title">💬 评论</span>
             <div class="window-controls" aria-hidden="true">
                 <span class="window-button">_</span>
                 <span class="window-button">□</span>

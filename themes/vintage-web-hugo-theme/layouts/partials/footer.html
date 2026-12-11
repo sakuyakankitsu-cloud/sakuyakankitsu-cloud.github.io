@@ -1,7 +1,7 @@
 <footer class="site-footer">
     <div class="window">
         <div class="window-header">
-            <span class="window-title">💻 Site Information</span>
+            <span class="window-title">💻 站点信息</span>
             <div class="window-controls" aria-hidden="true">
                 <span class="window-button">_</span>
                 <span class="window-button">□</span>
@@ -13,36 +13,36 @@
                 
                 <!-- Site Info -->
                 <div>
-                    <div style="font-weight: bold; margin-bottom: 4px;">📋 Site Info</div>
+                    <div style="font-weight: bold; margin-bottom: 4px;">📋 站点概要</div>
                     <div>© {{ now.Format "2006" }} {{ .Site.Title }}</div>
                     {{ with .Site.Params.author }}
-                    <div>Created by {{ . }}</div>
+                    <div>作者：{{ . }}</div>
                     {{ end }}
-                    <div>Powered by <a href="https://gohugo.io" target="_blank" rel="noopener noreferrer">Hugo</a></div>
-                    <div>Theme: <a href="https://github.com/madebydia/vintage-web-hugo-theme" target="_blank" rel="noopener noreferrer">Vintage Web</a></div>
+                    <div>由 <a href="https://gohugo.io" target="_blank" rel="noopener noreferrer">Hugo</a> 驱动</div>
+                    <div>主题：<a href="https://github.com/madebydia/vintage-web-hugo-theme" target="_blank" rel="noopener noreferrer">Vintage Web</a></div>
                 </div>
                 
                 <!-- Quick Links -->
                 <div>
-                    <div style="font-weight: bold; margin-bottom: 4px;">🔗 Quick Links</div>
-                    <div><a href="{{ .Site.BaseURL }}">🏠 Home</a></div>
+                    <div style="font-weight: bold; margin-bottom: 4px;">🔗 快捷链接</div>
+                    <div><a href="{{ .Site.BaseURL }}">🏠 首页</a></div>
                     {{ $posts := where .Site.RegularPages "Type" "posts" }}
                     {{ if $posts }}
-                    <div><a href="{{ "/posts/" | relLangURL }}">📝 All Posts</a></div>
+                    <div><a href="{{ "/posts/" | relLangURL }}">📝 全部文章</a></div>
                     {{ end }}
-                    <div><a href="{{ "/categories/" | relLangURL }}">📂 Categories</a></div>
-                    <div><a href="{{ "/tags/" | relLangURL }}">🏷️ Tags</a></div>
+                    <div><a href="{{ "/categories/" | relLangURL }}">📂 分类</a></div>
+                    <div><a href="{{ "/tags/" | relLangURL }}">🏷️ 标签</a></div>
                     {{ with .Site.Language.Locale }}
-                    <div><a href="{{ "/index.xml" | relLangURL }}">📡 RSS Feed</a></div>
+                    <div><a href="{{ "/index.xml" | relLangURL }}">📡 RSS 订阅</a></div>
                     {{ end }}
                 </div>
                 
                 <!-- Contact/Social -->
                 {{ if .Site.Params.social }}
                 <div>
-                    <div style="font-weight: bold; margin-bottom: 4px;">🌐 Connect</div>
+                    <div style="font-weight: bold; margin-bottom: 4px;">🌐 联系方式</div>
                     {{ with .Site.Params.social.email }}
-                    <div><a href="mailto:{{ . }}">📧 Email</a></div>
+                    <div><a href="mailto:{{ . }}">📧 邮箱</a></div>
                     {{ end }}
                     {{ with .Site.Params.social.twitter }}
                     <div><a href="https://twitter.com/{{ . }}" target="_blank" rel="noopener noreferrer">🐦 Twitter</a></div>
@@ -58,11 +58,11 @@
                 
                 <!-- Stats -->
                 <div>
-                    <div style="font-weight: bold; margin-bottom: 4px;">📊 Statistics</div>
-                    <div>Posts: {{ len (where .Site.RegularPages "Type" "posts") }}</div>
-                    <div>Categories: {{ len .Site.Taxonomies.categories }}</div>
-                    <div>Tags: {{ len .Site.Taxonomies.tags }}</div>
-                    <div>Last Update: {{ .Site.Lastmod.Format "Jan 2, 2006" }}</div>
+                    <div style="font-weight: bold; margin-bottom: 4px;">📊 统计</div>
+                    <div>文章：{{ len (where .Site.RegularPages "Type" "posts") }}</div>
+                    <div>分类：{{ len .Site.Taxonomies.categories }}</div>
+                    <div>标签：{{ len .Site.Taxonomies.tags }}</div>
+                    <div>最后更新：{{ .Site.Lastmod.Format "2006年1月2日" }}</div>
                 </div>
             </div>
             
@@ -71,15 +71,15 @@
             <div style="margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--border-dark); text-align: center;">
                 <div style="font-size: 9px; margin-bottom: 4px;">
                     <span class="blink">⭐</span> 
-                    This site is Y2K compliant! 
+                    本站已通过千年虫兼容认证！
                     <span class="blink">⭐</span>
                 </div>
                 <div style="font-size: 8px; color: var(--text-secondary);">
-                    Best viewed in {{ if eq (now.Weekday) 0 }}Netscape Navigator 4.0+{{ else if eq (now.Weekday) 1 }}Internet Explorer 5.0+{{ else if eq (now.Weekday) 2 }}Mozilla Firefox{{ else if eq (now.Weekday) 3 }}Opera 7.0+{{ else if eq (now.Weekday) 4 }}Safari{{ else if eq (now.Weekday) 5 }}Chrome{{ else }}Any modern browser{{ end }}
-                    • Screen resolution: 1024x768 or higher
+                    最佳浏览：{{ if eq (now.Weekday) 0 }}Netscape Navigator 4.0+{{ else if eq (now.Weekday) 1 }}Internet Explorer 5.0+{{ else if eq (now.Weekday) 2 }}Mozilla Firefox{{ else if eq (now.Weekday) 3 }}Opera 7.0+{{ else if eq (now.Weekday) 4 }}Safari{{ else if eq (now.Weekday) 5 }}Chrome{{ else }}Any modern browser{{ end }}
+                    • 分辨率 1024x768 或更高
                 </div>
                 <div style="font-size: 8px; margin-top: 4px;">
-                    Visitor counter: 
+                    访客计数：
                     <span style="background: #000; color: #00ff00; padding: 1px 3px; font-family: 'Courier New', monospace;">
                         {{ printf "%06d" (now.Unix | mod 999999) }}
                     </span>
@@ -91,11 +91,11 @@
             {{ if or .Site.Params.privacy_policy .Site.Params.terms_of_service }}
             <div style="margin-top: 8px; padding-top: 4px; border-top: 1px solid var(--border-dark); text-align: center; font-size: 9px;">
                 {{ with .Site.Params.privacy_policy }}
-                <a href="{{ . }}">Privacy Policy</a>
+                <a href="{{ . }}">隐私政策</a>
                 {{ end }}
                 {{ if and .Site.Params.privacy_policy .Site.Params.terms_of_service }} • {{ end }}
                 {{ with .Site.Params.terms_of_service }}
-                <a href="{{ . }}">Terms of Service</a>
+                <a href="{{ . }}">服务条款</a>
                 {{ end }}
             </div>
             {{ end }}
@@ -103,7 +103,7 @@
             <!-- Build Info -->
             {{ if .Site.Params.show_build_info }}
             <div style="margin-top: 8px; text-align: center; font-size: 8px; color: var(--text-secondary);">
-                Built with Hugo {{ hugo.Version }} on {{ now.Format "Jan 2, 2006 15:04:05 MST" }}
+                由 Hugo {{ hugo.Version }} 构建于 {{ now.Format "2006-01-02 15:04:05" }}
             </div>
             {{ end }}
         </div>

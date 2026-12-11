@@ -15,55 +15,55 @@
             {{ $categories := .Site.GetPage "/categories" }}
             {{ if $categories }}
             <li class="nav-item">
-                <a href="{{ $categories.Permalink | absLangURL }}" class="nav-link">📂 Categories</a>
+                <a href="{{ $categories.Permalink | absLangURL }}" class="nav-link">📂 分类</a>
             </li>
             {{ end }}
 
             {{ $tags := .Site.GetPage "/tags" }}
             {{ if $tags }}
             <li class="nav-item">
-                <a href="{{ $tags.Permalink | absLangURL }}" class="nav-link">🏷️ Tags</a>
+                <a href="{{ $tags.Permalink | absLangURL }}" class="nav-link">🏷️ 标签</a>
             </li>
             {{ end }}
 
         {{ else }}
             <!-- Auto-generated menu items if no menu is defined -->
             <li class="nav-item">
-                <a href="{{ "/" | absLangURL }}" class="nav-link">🏠 Home</a>
+                <a href="{{ "/" | absLangURL }}" class="nav-link">🏠 首页</a>
             </li>
 
             {{ $posts := .Site.GetPage "/posts" }}
             {{ if $posts }}
             <li class="nav-item">
-                <a href="{{ $posts.Permalink | absLangURL }}" class="nav-link">📝 Posts</a>
+                <a href="{{ $posts.Permalink | absLangURL }}" class="nav-link">📝 文章</a>
             </li>
             {{ end }}
 
             {{ $about := .Site.GetPage "/about" }}
             {{ if $about }}
             <li class="nav-item">
-                <a href="{{ $about.Permalink }}" class="nav-link">👤 About</a>
+                <a href="{{ $about.Permalink }}" class="nav-link">👤 关于</a>
             </li>
             {{ end }}
 
             {{ $contact := .Site.GetPage "/contact" }}
             {{ if $contact }}
             <li class="nav-item">
-                <a href="{{ $contact.Permalink }}" class="nav-link">📧 Contact</a>
+                <a href="{{ $contact.Permalink }}" class="nav-link">📧 联系</a>
             </li>
             {{ end }}
 
             {{ $categories := .Site.GetPage "/categories" }}
             {{ if $categories }}
             <li class="nav-item">
-                <a href="{{ $categories.Permalink | absLangURL }}" class="nav-link">📂 Categories</a>
+                <a href="{{ $categories.Permalink | absLangURL }}" class="nav-link">📂 分类</a>
             </li>
             {{ end }}
 
             {{ $tags := .Site.GetPage "/tags" }}
             {{ if $tags }}
             <li class="nav-item">
-                <a href="{{ $tags.Permalink | absLangURL }}" class="nav-link">🏷️ Tags</a>
+                <a href="{{ $tags.Permalink | absLangURL }}" class="nav-link">🏷️ 标签</a>
             </li>
             {{ end }}
         {{ end }}
@@ -72,7 +72,7 @@
         {{ with .Site.Language.Locale }}
         <li class="nav-item">
             {{- with $.Site.Home.OutputFormats.Get "RSS" -}}
-<a href="{{ .RelPermalink }}">RSS</a>
+<a href="{{ .RelPermalink }}">RSS 订阅</a>
 {{- end -}}
         </li>
         {{ end }}

@@ -1,7 +1,7 @@
 {{ define "main" }}
 <div class="window">
     <div class="window-header">
-        <span class="window-title">Welcome to {{ .Site.Title }}</span>
+        <span class="window-title">欢迎来到 {{ .Site.Title }}</span>
         <div class="window-controls" aria-hidden="true">
             <span class="window-button">_</span>
             <span class="window-button">□</span>
@@ -18,7 +18,7 @@
         {{ if .Site.Params.show_welcome_message }}
         <div class="marquee">
             <div class="marquee-text">
-                {{ .Site.Params.welcome_message | default "Welcome to our vintage web experience! Browse through our content with that classic 90s feel." }}
+                {{ .Site.Params.welcome_message | default "欢迎来到我的复古小站！用 90 年代的老派感觉慢慢逛逛吧。" }}
             </div>
         </div>
         {{ end }}
@@ -30,7 +30,7 @@
 {{ if $posts }}
 <div class="window">
     <div class="window-header">
-        <span class="window-title">Recent Posts</span>
+        <span class="window-title">最近文章</span>
         <div class="window-controls" aria-hidden="true">
             <span class="window-button">_</span>
             <span class="window-button">□</span>
@@ -45,7 +45,7 @@
                     <a href="{{ .Permalink }}">{{ .Title }}</a>
                 </div>
                 <div class="post-list-meta">
-                    <span class="post-meta-item">{{ .Date.Format "Jan 2, 2006" }}</span>
+                    <span class="post-meta-item">{{ .Date.Format "2006年1月2日" }}</span>
                     {{ with .Params.categories }}
                     <span class="post-meta-item">
                         {{ range . }}
@@ -63,7 +63,7 @@
         
         {{ if gt (len $posts) 5 }}
         <div style="text-align: center; margin-top: 12px;">
-            <a href="{{ "/posts/" | relLangURL }}" class="btn">View All Posts</a>
+            <a href="{{ "/posts/" | relLangURL }}" class="btn">查看全部文章</a>
         </div>
         {{ end }}
     </div>
@@ -74,7 +74,7 @@
 {{ if .Site.Params.show_featured_sections }}
 <div class="window">
     <div class="window-header">
-        <span class="window-title">Featured Content</span>
+        <span class="window-title">精选内容</span>
         <div class="window-controls" aria-hidden="true">
             <span class="window-button">_</span>
             <span class="window-button">□</span>
@@ -87,9 +87,9 @@
             {{ $typography := .Site.GetPage "/posts/typography-showcase" }}
             {{ if $typography }}
             <div style="background: var(--bg-secondary); border: 1px outset var(--border-dark); padding: 8px; text-align: center;">
-                <div style="font-weight: bold; margin-bottom: 4px;">Typography</div>
-                <div style="font-size: 10px; margin-bottom: 6px;">See all typography features</div>
-                <a href="{{ $typography.Permalink }}" class="btn">View Demo</a>
+                <div style="font-weight: bold; margin-bottom: 4px;">排版</div>
+                <div style="font-size: 10px; margin-bottom: 6px;">各种排版元素一览</div>
+                <a href="{{ $typography.Permalink }}" class="btn">查看示例</a>
             </div>
             {{ end }}
             
@@ -97,9 +97,9 @@
             {{ $media := .Site.GetPage "/posts/media-content" }}
             {{ if $media }}
             <div style="background: var(--bg-secondary); border: 1px outset var(--border-dark); padding: 8px; text-align: center;">
-                <div style="font-weight: bold; margin-bottom: 4px;">Media</div>
-                <div style="font-size: 10px; margin-bottom: 6px;">Images, videos, and more</div>
-                <a href="{{ $media.Permalink }}" class="btn">View Demo</a>
+                <div style="font-weight: bold; margin-bottom: 4px;">媒体</div>
+                <div style="font-size: 10px; margin-bottom: 6px;">图片、视频等等</div>
+                <a href="{{ $media.Permalink }}" class="btn">查看示例</a>
             </div>
             {{ end }}
             
@@ -107,9 +107,9 @@
             {{ $code := .Site.GetPage "/posts/code-examples" }}
             {{ if $code }}
             <div style="background: var(--bg-secondary); border: 1px outset var(--border-dark); padding: 8px; text-align: center;">
-                <div style="font-weight: bold; margin-bottom: 4px;">Code</div>
-                <div style="font-size: 10px; margin-bottom: 6px;">Syntax highlighting demos</div>
-                <a href="{{ $code.Permalink }}" class="btn">View Demo</a>
+                <div style="font-weight: bold; margin-bottom: 4px;">代码</div>
+                <div style="font-size: 10px; margin-bottom: 6px;">语法高亮示例</div>
+                <a href="{{ $code.Permalink }}" class="btn">查看示例</a>
             </div>
             {{ end }}
             
@@ -117,9 +117,9 @@
             {{ $tables := .Site.GetPage "/posts/tables-and-lists" }}
             {{ if $tables }}
             <div style="background: var(--bg-secondary); border: 1px outset var(--border-dark); padding: 8px; text-align: center;">
-                <div style="font-weight: bold; margin-bottom: 4px;">Tables</div>
-                <div style="font-size: 10px; margin-bottom: 6px;">Data presentation styles</div>
-                <a href="{{ $tables.Permalink }}" class="btn">View Demo</a>
+                <div style="font-weight: bold; margin-bottom: 4px;">表格</div>
+                <div style="font-size: 10px; margin-bottom: 6px;">数据展示样式</div>
+                <a href="{{ $tables.Permalink }}" class="btn">查看示例</a>
             </div>
             {{ end }}
         </div>
@@ -131,7 +131,7 @@
 {{ if .Site.Params.show_stats }}
 <div class="window">
     <div class="window-header">
-        <span class="window-title">Site Statistics</span>
+        <span class="window-title">站点统计</span>
         <div class="window-controls" aria-hidden="true">
             <span class="window-button">_</span>
             <span class="window-button">□</span>
@@ -142,19 +142,19 @@
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; text-align: center;">
             <div class="status-item">
                 <div style="font-weight: bold;">{{ len .Site.RegularPages }}</div>
-                <div style="font-size: 9px;">Total Pages</div>
+                <div style="font-size: 9px;">页面总数</div>
             </div>
             <div class="status-item">
                 <div style="font-weight: bold;">{{ len (where .Site.RegularPages "Type" "posts") }}</div>
-                <div style="font-size: 9px;">Blog Posts</div>
+                <div style="font-size: 9px;">博客文章</div>
             </div>
             <div class="status-item">
                 <div style="font-weight: bold;">{{ len .Site.Taxonomies.categories }}</div>
-                <div style="font-size: 9px;">Categories</div>
+                <div style="font-size: 9px;">分类</div>
             </div>
             <div class="status-item">
                 <div style="font-weight: bold;">{{ len .Site.Taxonomies.tags }}</div>
-                <div style="font-size: 9px;">Tags</div>
+                <div style="font-size: 9px;">标签</div>
             </div>
         </div>
     </div>
@@ -165,7 +165,7 @@
 {{ if .Site.Params.show_retro_elements }}
 <div class="window">
     <div class="window-header">
-        <span class="window-title">✨ Retro Web Experience ✨</span>
+        <span class="window-title">✨ 复古网页体验 ✨</span>
         <div class="window-controls" aria-hidden="true">
             <span class="window-button">_</span>
             <span class="window-button">□</span>
@@ -176,16 +176,15 @@
         <div style="text-align: center; padding: 8px;">
             <div style="font-size: 12px; font-weight: bold; margin-bottom: 8px;">
                 <span class="blink">🌟</span> 
-                You are visitor number: 
-                <span style="background: #000; color: #00ff00; padding: 2px 4px; font-family: 'Courier New', monospace;">{{ now.Unix | string }}</span>
+                您是第 
+                <span style="background: #000; color: #00ff00; padding: 2px 4px; font-family: 'Courier New', monospace;">{{ now.Unix | string }}</span> 位访客
                 <span class="blink">🌟</span>
             </div>
             <div style="font-size: 10px; margin-bottom: 8px;">
-                Best viewed in {{ if eq (now.Weekday) 0 }}Netscape Navigator{{ else if eq (now.Weekday) 1 }}Internet Explorer{{ else if eq (now.Weekday) 2 }}Mozilla Firefox{{ else if eq (now.Weekday) 3 }}Opera{{ else if eq (now.Weekday) 4 }}Safari{{ else if eq (now.Weekday) 5 }}Chrome{{ else }}Any Browser{{ end }} 
-                at 1024x768 resolution
+                最佳浏览：{{ if eq (now.Weekday) 0 }}Netscape Navigator{{ else if eq (now.Weekday) 1 }}Internet Explorer{{ else if eq (now.Weekday) 2 }}Mozilla Firefox{{ else if eq (now.Weekday) 3 }}Opera{{ else if eq (now.Weekday) 4 }}Safari{{ else if eq (now.Weekday) 5 }}Chrome{{ else }}Any Browser{{ end }}，分辨率 1024x768
             </div>
             <div style="font-size: 9px; color: var(--text-secondary);">
-                Last updated: {{ .Site.Lastmod.Format "Monday, January 2, 2006 at 3:04 PM" }}
+                最后更新：{{ .Site.Lastmod.Format "2006年1月2日 15:04" }}
             </div>
         </div>
     </div>

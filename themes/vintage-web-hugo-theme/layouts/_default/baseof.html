@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.Language.Lang | default "en" }}">
+<html lang="zh-CN">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -53,10 +53,10 @@
     {{ if .Site.Params.show_browser_chrome }}
     <div class="browser-chrome" aria-hidden="true">
         <div class="toolbar">
-            <span class="toolbar-button">Back</span>
-            <span class="toolbar-button">Forward</span>
-            <span class="toolbar-button">Refresh</span>
-            <span class="toolbar-button">Home</span>
+            <span class="toolbar-button">后退</span>
+            <span class="toolbar-button">前进</span>
+            <span class="toolbar-button">刷新</span>
+            <span class="toolbar-button">主页</span>
         </div>
         <div class="address-bar">
             {{ if .IsHome }}
@@ -112,13 +112,13 @@
     {{ if .Site.Params.show_status_bar }}
     <div class="status-bar">
         <div class="status-left">
-            <span class="status-item">{{ now.Format "Mon 02 Jan 2006" }}</span>
+            <span class="status-item">{{ now.Format "2006年1月2日" }}</span>
             <span class="status-item">{{ now.Format "15:04" }}</span>
         </div>
         <div class="status-right">
             <span class="status-item">{{ .Site.Title }}</span>
             {{ if .IsPage }}
-            <span class="status-item">{{ .WordCount }} words</span>
+            <span class="status-item">{{ .Content | plainify | replaceRE `\s+` "" | countrunes }} 字</span>
             {{ end }}
         </div>
     </div>
